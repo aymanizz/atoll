@@ -258,7 +258,7 @@ To make one public, set `"public": true` in its section of `deployment.json`, wh
 
 The landing site's **Install Atoll** button leads to `/install` on the same address. To put the installer there:
 
-1. In `infra/installer`, create `terraform.tfvars` with your `account_id`, and `redirect_uris` set to `["https://atoll.example.com/install/callback"]` with your own hostname. Apply it with a token that also has **OAuth Client Write**.
+1. In `infra/installer`, create `terraform.tfvars` with your `account_id`, and `redirect_uris` set to `["https://atoll.example.com/install/callback"]` with your own hostname. While the landing site is private, also set `private_site = true`, so that dashboards can still check for updates. Apply it with a token that also has **OAuth Client Write**.
 2. Run `node installer/deploy.ts`.
 
 Only members of your own Cloudflare account can approve the installer until you make its registration public, which is permanent. Cloudflare first needs a picture, which you set as `logo_uri` in `terraform.tfvars`, and a DNS record that proves you own the domain. [Its guide](https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/#private-and-public-clients) has the steps.

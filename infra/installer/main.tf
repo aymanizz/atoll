@@ -39,6 +39,12 @@ variable "logo_uri" {
   }
 }
 
+variable "private_site" {
+  description = "Whether the landing site is behind Access. Its version file then needs a way past the sign-in."
+  type        = bool
+  default     = false
+}
+
 locals {
   hostname = regex("^https://([^/]+)/", var.redirect_uris[0])[0]
 }
@@ -78,9 +84,11 @@ resource "cloudflare_oauth_client" "installer" {
   }
 }
 
-# Dashboards in other accounts read this file to notice updates, so it needs no sign-in while the rest of the site does.
-# It holds only a version and a commit ID.
+# Dashboards in other accounts read this file to notice updates, so it needs no sign-in even when the rest of the site
+# does. It holds only a version and a commit ID.
 resource "cloudflare_zero_trust_access_application" "version_file" {
+  count = var.private_site ? 1 : 0
+
   account_id           = var.account_id
   name                 = "Atoll version file"
   type                 = "self_hosted"
