@@ -72,8 +72,9 @@ resource "cloudflare_oauth_client" "installer" {
     # Replacing it would change the client ID that the installer uses.
     prevent_destroy = true
 
-    # Cloudflare fills these in. Without this, provider 5.29 tries to replace the registration on every run.
-    ignore_changes = [oauth_client_id, visibility]
+    # Cloudflare fills in the first two. Without this, provider 5.29 tries to replace the registration on every run.
+    # It also keeps its own copy of the logo, at another address. To change the logo, take logo_uri out of here first.
+    ignore_changes = [oauth_client_id, visibility, logo_uri]
   }
 }
 
