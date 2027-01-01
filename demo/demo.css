@@ -1,0 +1,27 @@
+/* On the container, because the bar inside it has no room to stick. */
+#demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* Keeps what the dashboard scrolls to clear of the bar. */
+html {
+  scroll-padding-top: calc(2.5rem + env(safe-area-inset-top, 0px));
+}
+
+/* The bar has already made room at the top of the screen. */
+#demo-bar:not(:empty) ~ #root {
+  --safe-top: 0px;
+  --demo-bar: calc(2.5rem + env(safe-area-inset-top, 0px));
+}
+
+#demo-bar:not(:empty) ~ #root header {
+  top: var(--demo-bar);
+}
+
+/* The sidebar fills the window, so it makes room for the bar above it. */
+#demo-bar:not(:empty) ~ #root aside {
+  top: var(--demo-bar);
+  height: calc(100vh - var(--demo-bar));
+}

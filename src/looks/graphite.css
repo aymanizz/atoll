@@ -1,0 +1,221 @@
+/* A precise tool for long sessions: cool greys, hairlines and one accent. The page is a sheet set into the window. */
+@import "@fontsource-variable/geist";
+
+[data-look][data-look="graphite"] {
+  --radius: 0.4375rem;
+  --icon-radius: 0.4375rem;
+  --spacing: 0.23rem;
+  --text-sm: 0.8125rem;
+  --graphite-glint: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.07));
+  --control-shadow: inset 0 1px 0 var(--graphite-glint), 0 1px 1px rgb(0 0 0 / 0.06);
+  --card-shadow: inset 0 1px 0 var(--graphite-glint), 0 1px 2px rgb(0 0 0 / 0.05);
+  --popup-shadow: inset 0 1px 0 var(--graphite-glint), 0 12px 32px -6px rgb(0 0 0 / 0.28), 0 3px 8px rgb(0 0 0 / 0.12);
+  --body-font: "Geist Variable", sans-serif;
+  --heading-font: var(--body-font);
+}
+
+[data-look="graphite"][data-theme="own"] {
+  /* The accent, whose hue also tints the greys. */
+  --hue: 280;
+  --vivid: 1;
+  --greys: 1;
+  --swatch: var(--card);
+
+  --background: light-dark(
+    oklch(0.988 calc(0.002 * var(--greys)) var(--hue)),
+    oklch(0.165 calc(0.006 * var(--greys)) var(--hue))
+  );
+  --foreground: light-dark(
+    oklch(0.22 calc(0.012 * var(--greys)) var(--hue)),
+    oklch(0.955 calc(0.004 * var(--greys)) var(--hue))
+  );
+  --card: light-dark(oklch(1 0 0), oklch(0.192 calc(0.007 * var(--greys)) var(--hue)));
+  --popover: light-dark(oklch(1 0 0), oklch(0.225 calc(0.009 * var(--greys)) var(--hue)));
+  --secondary: light-dark(
+    oklch(0.96 calc(0.004 * var(--greys)) var(--hue)),
+    oklch(0.26 calc(0.01 * var(--greys)) var(--hue))
+  );
+  --muted: light-dark(
+    oklch(0.957 calc(0.004 * var(--greys)) var(--hue)),
+    oklch(0.25 calc(0.01 * var(--greys)) var(--hue))
+  );
+  --muted-foreground: light-dark(
+    oklch(0.5 calc(0.016 * var(--greys)) var(--hue)),
+    oklch(0.69 calc(0.015 * var(--greys)) var(--hue))
+  );
+  --accent: light-dark(
+    oklch(0.95 calc(0.008 * var(--greys)) var(--hue)),
+    oklch(0.29 calc(0.016 * var(--greys)) var(--hue))
+  );
+  --border: light-dark(oklch(0.915 calc(0.005 * var(--greys)) var(--hue)), oklch(1 0 0 / 8%));
+  --input: light-dark(oklch(0.87 calc(0.008 * var(--greys)) var(--hue)), oklch(1 0 0 / 14%));
+  --ring: light-dark(
+    oklch(0.58 calc(0.17 * var(--vivid)) var(--hue)),
+    oklch(0.66 calc(0.15 * var(--vivid)) var(--hue))
+  );
+  --sidebar: light-dark(
+    oklch(0.953 calc(0.004 * var(--greys)) var(--hue)),
+    oklch(0.125 calc(0.005 * var(--greys)) var(--hue))
+  );
+  --sidebar-accent: light-dark(oklch(1 0 0), oklch(0.235 calc(0.01 * var(--greys)) var(--hue)));
+  --sidebar-border: light-dark(oklch(0.895 calc(0.006 * var(--greys)) var(--hue)), oklch(1 0 0 / 8%));
+  --primary: light-dark(
+    oklch(0.51 calc(0.17 * var(--vivid)) var(--hue)),
+    oklch(0.54 calc(0.16 * var(--vivid)) var(--hue))
+  );
+  --primary-foreground: oklch(1 0 0);
+  --link: light-dark(
+    oklch(0.49 calc(0.17 * var(--vivid)) var(--hue)),
+    oklch(0.75 calc(0.12 * var(--vivid)) var(--hue))
+  );
+  --destructive: light-dark(oklch(0.54 0.2 20), oklch(0.71 0.17 20));
+  --warning: light-dark(oklch(0.52 0.11 70), oklch(0.8 0.13 80));
+  --cash-income: light-dark(oklch(0.6 0.12 172), oklch(0.74 0.12 172));
+  --positive: light-dark(oklch(0.48 0.095 172), oklch(0.78 0.12 172));
+  --cash-spending: light-dark(
+    oklch(0.67 calc(0.09 * var(--vivid)) var(--hue)),
+    oklch(0.56 calc(0.09 * var(--vivid)) var(--hue))
+  );
+  --cash-fixed: light-dark(
+    oklch(0.4 calc(0.08 * var(--vivid)) var(--hue)),
+    oklch(0.84 calc(0.05 * var(--vivid)) var(--hue))
+  );
+  --cash-cumulative: light-dark(oklch(0.45 0.1 172), oklch(0.87 0.08 172));
+}
+
+[data-look="graphite"][data-variant="blue"] {
+  --hue: 256;
+}
+
+[data-look="graphite"][data-variant="magenta"] {
+  --hue: 340;
+}
+
+[data-look="graphite"][data-variant="copper"] {
+  --hue: 48;
+  --vivid: 0.68;
+}
+
+/* The button is ink on a light page and paper on a dark one. */
+[data-look="graphite"][data-variant="mono"][data-theme] {
+  --vivid: 0;
+  --primary: light-dark(oklch(0.25 0 0), oklch(0.93 0 0));
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.18 0 0));
+  --link: var(--foreground);
+}
+
+:root[data-look="graphite"][data-variant="mono"] :is(button, summary, a).text-link {
+  text-decoration-line: underline;
+}
+
+:root[data-look="graphite"] [data-slot="page-title"] {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+:root[data-look="graphite"] [data-slot="card-title"] {
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+/* Big figures. */
+:root[data-look="graphite"] p.font-heading {
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+
+/* The page is a sheet with the navigation beside it. On a wide screen the sheet fills the window and its content does not. */
+@media (width >= 64rem) {
+  :root[data-look="graphite"] [data-slot="sidebar"] {
+    border-right-color: transparent;
+  }
+  :root[data-look="graphite"] [data-slot="sidebar-inset"] {
+    width: auto;
+    max-width: none;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+    padding: 1.25rem max(calc(2rem + var(--safe-right)), calc(100% - 76rem)) 3rem 2rem;
+    border: 1px solid var(--sidebar-border);
+    border-radius: calc(var(--radius) * 1.6);
+    background-color: var(--background);
+    background-image: linear-gradient(
+      light-dark(transparent, color-mix(in oklab, var(--primary) 9%, transparent)),
+      transparent 16rem
+    );
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+  }
+  :root[data-look="graphite"] [data-slot="sidebar-menu-button"] {
+    height: 1.875rem;
+  }
+}
+
+:root[data-look="graphite"] [data-slot="sidebar-menu-button"][aria-current] {
+  box-shadow:
+    inset 0 0 0 1px var(--sidebar-border),
+    inset 0 1px 0 var(--graphite-glint),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+:root[data-look="graphite"] [data-slot="sidebar-menu-button"]:focus-visible {
+  outline: 2px solid var(--ring);
+}
+
+/* A lit top edge on anything that is pressed. */
+:root[data-look="graphite"] [data-slot="button"].bg-primary {
+  background-image: linear-gradient(rgb(255 255 255 / 0.12), transparent);
+  --tw-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+:root[data-look="graphite"]
+  :is(
+    [data-slot="select-trigger"],
+    :is([data-slot="button"], [data-slot="popover-trigger"]).border-input:not(:hover, [aria-expanded="true"])
+  ) {
+  background-color: color-mix(in oklab, var(--card), var(--muted) 45%);
+}
+
+:root[data-look="graphite"] :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]) {
+  background-color: color-mix(in oklab, var(--background), var(--sidebar) 35%);
+  --tw-shadow: inset 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+:root[data-look="graphite"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+  background-color: color-mix(in oklab, var(--card), var(--primary) 14%);
+}
+
+:root[data-look="graphite"] [data-slot="table-head"] {
+  height: 1.875rem;
+  font-size: 0.71875rem;
+  font-weight: 500;
+}
+
+@media (width >= 40rem) {
+  :root[data-look="graphite"] [data-slot="table-cell"] {
+    height: 2.375rem;
+    padding-block: 0.125rem;
+  }
+}
+
+/* Meters are thin lines. */
+:root[data-look="graphite"] :is([data-slot="progress"], [data-slot="progress-indicator"]) {
+  height: 0.25rem;
+  border-radius: 999px;
+}
+
+:root[data-look="graphite"] [data-slot="progress"] > :first-child {
+  height: 100%;
+  border-radius: 999px;
+}
+
+:root[data-look="graphite"] [data-slot="chart-bar"] {
+  rx: 1.5px;
+}
+
+:root[data-look="graphite"] [data-slot="dialog-overlay"] {
+  background-color: rgb(8 8 14 / 0.6);
+}
+
+/* The light or dark menu is a plain icon, like the buttons beside it. */
+:root[data-look="graphite"] [data-slot="sidebar"] button.border-transparent.shadow-xs {
+  --tw-shadow: 0 0 #0000;
+}

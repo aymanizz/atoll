@@ -1,0 +1,28 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // installer/deploy.ts adds the address and the client ID.
+  "name": "atoll-installer",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-28",
+  // Without the second flag, it could not visit a dashboard that it installed in its own account.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../.wrangler/installer/files",
+    "binding": "FILES",
+    "run_worker_first": [
+      "/*",
+      "!/install/version.json",
+      "!/install/inter.woff2",
+      "!/install/ko-fi.png",
+      "!/install/steps.js",
+      "!/install/styles.css",
+      "!/install/theme-menu.js",
+      "!/install/theme.js"
+    ]
+  },
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } },
+  "durable_objects": { "bindings": [{ "name": "INSTALLATIONS", "class_name": "Installation" }] },
+  "migrations": [{ "tag": "installation-v1", "new_sqlite_classes": ["Installation"] }]
+}

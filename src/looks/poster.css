@@ -1,0 +1,326 @@
+/* A screen print: flat blocks of loud colour, thick ink outlines and hard shadows. */
+@import "@fontsource-variable/space-grotesk";
+
+/* The attribute is named twice to come before the defaults in styles.css. */
+[data-look="poster"][data-look] {
+  --radius: 0.375rem;
+  --icon-radius: 0.375rem;
+  --spacing: 0.25rem;
+  /* Shadows are ink on paper, and the button colour on a dark page. */
+  --hard: light-dark(var(--foreground), var(--primary));
+  --control-shadow: 2px 2px 0 var(--hard);
+  --card-shadow: 5px 5px 0 var(--hard);
+  /* The first shadow is the outline, over the thin ring that popups have. */
+  --popup-shadow: 0 0 0 2px var(--foreground), 6px 6px 0 1px var(--hard);
+  --body-font: "Space Grotesk Variable", sans-serif;
+}
+
+[data-look="poster"][data-theme="own"] {
+  /* Five inks, a hue for the paper and one for the black. */
+  --loud: 0.885 0.178 95;
+  --second: 0.735 0.195 355;
+  --bold: 0.5 0.25 266;
+  --deep: 0.42 0.2 266;
+  --neon: 0.83 0.14 200;
+  --paper: 95;
+  --ink: 279;
+  /* How much of their hues the paper and the black have. */
+  --paper-tone: 1;
+  --ink-tone: 1;
+  --swatch: oklch(var(--loud));
+
+  /* The sidebar and top bar, the open page, and table headers. */
+  --block: light-dark(oklch(var(--loud)), oklch(0.255 calc(0.06 * var(--ink-tone)) var(--ink)));
+  --pop: light-dark(oklch(var(--second)), oklch(var(--loud)));
+  --pop-foreground: oklch(0.17 calc(0.03 * var(--ink-tone)) var(--ink));
+  --strip: light-dark(oklch(var(--loud)), oklch(var(--deep)));
+
+  --background: light-dark(
+    oklch(0.985 calc(0.02 * var(--paper-tone)) var(--paper)),
+    oklch(0.19 calc(0.045 * var(--ink-tone)) var(--ink))
+  );
+  --foreground: light-dark(
+    oklch(0.17 calc(0.03 * var(--ink-tone)) var(--ink)),
+    oklch(0.965 calc(0.025 * var(--paper-tone)) var(--paper))
+  );
+  --card: light-dark(oklch(1 0 0), oklch(0.235 calc(0.05 * var(--ink-tone)) var(--ink)));
+  --popover: light-dark(oklch(1 0 0), oklch(0.265 calc(0.055 * var(--ink-tone)) var(--ink)));
+  --secondary: light-dark(
+    oklch(0.94 calc(0.05 * var(--paper-tone)) var(--paper)),
+    oklch(0.34 calc(0.07 * var(--ink-tone)) var(--ink))
+  );
+  --muted: light-dark(
+    oklch(0.945 calc(0.045 * var(--paper-tone)) var(--paper)),
+    oklch(0.34 calc(0.07 * var(--ink-tone)) var(--ink))
+  );
+  --muted-foreground: light-dark(
+    oklch(0.41 calc(0.03 * var(--ink-tone)) var(--ink)),
+    oklch(0.82 calc(0.03 * var(--ink-tone)) var(--ink))
+  );
+  --accent: light-dark(oklch(var(--loud)), oklch(var(--deep)));
+  --border: light-dark(
+    oklch(0.17 calc(0.03 * var(--ink-tone)) var(--ink) / 0.22),
+    oklch(0.965 calc(0.025 * var(--paper-tone)) var(--paper) / 0.22)
+  );
+  --input: light-dark(
+    oklch(0.17 calc(0.03 * var(--ink-tone)) var(--ink) / 0.5),
+    oklch(0.965 calc(0.025 * var(--paper-tone)) var(--paper) / 0.5)
+  );
+  --ring: light-dark(oklch(var(--bold)), oklch(var(--neon)));
+
+  --sidebar: light-dark(
+    oklch(0.96 calc(0.052 * var(--paper-tone)) var(--paper)),
+    oklch(0.17 calc(0.045 * var(--ink-tone)) var(--ink))
+  );
+  --sidebar-accent: var(--accent);
+  --sidebar-border: var(--foreground);
+
+  --primary: light-dark(oklch(var(--bold)), oklch(var(--second)));
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.17 calc(0.03 * var(--ink-tone)) var(--ink)));
+  --link: light-dark(oklch(var(--bold)), oklch(var(--neon)));
+  --destructive: light-dark(oklch(0.54 0.225 28), oklch(0.72 0.185 30));
+  --warning: light-dark(oklch(0.5 0.12 55), oklch(0.86 0.16 85));
+
+  --cash-income: light-dark(oklch(0.64 0.18 150), oklch(0.82 0.2 150));
+  --positive: light-dark(oklch(0.48 0.14 150), oklch(0.84 0.2 150));
+  --cash-spending: oklch(var(--second));
+  --cash-fixed: light-dark(oklch(var(--deep)), oklch(0.92 calc(0.1 * var(--paper-tone)) var(--paper)));
+  --cash-cumulative: var(--foreground);
+}
+
+[data-look="poster"][data-variant="citrus"] {
+  --loud: 0.885 0.19 122;
+  --second: 0.76 0.17 58;
+  --bold: 0.47 0.25 295;
+  --deep: 0.42 0.2 295;
+  --neon: 0.84 0.12 305;
+  --paper: 118;
+  --ink: 300;
+}
+
+[data-look="poster"][data-variant="bubblegum"] {
+  --loud: 0.84 0.12 350;
+  --second: 0.8 0.13 220;
+  --bold: 0.48 0.23 325;
+  --deep: 0.42 0.18 325;
+  --neon: 0.83 0.11 220;
+  --paper: 350;
+  --ink: 320;
+}
+
+[data-look="poster"][data-variant="surf"] {
+  --loud: 0.86 0.12 195;
+  --second: 0.76 0.15 35;
+  --bold: 0.42 0.17 262;
+  --deep: 0.42 0.17 262;
+  --neon: 0.86 0.12 195;
+  --paper: 200;
+  --ink: 258;
+}
+
+:root[data-look="poster"] :is([data-slot="card"], [data-slot="card"] .bg-popover) {
+  border: 2px solid var(--foreground);
+}
+
+/* The shadow of a popup already has the outline. */
+:root[data-look="poster"] [data-slot="card"][data-floating] {
+  border-width: 1px;
+}
+
+/* A chart's tooltip has the page's usual soft shadow. */
+:root[data-look="poster"] [data-slot="card"] .bg-popover {
+  box-shadow: 4px 4px 0 var(--hard);
+}
+
+/* Heavy headings. */
+:root[data-look="poster"] :is([data-slot="page-title"], [data-slot="card-title"], .font-heading) {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+:root[data-look="poster"] [data-slot="card-title"] {
+  font-size: 1.1875rem;
+}
+
+@media (width >= 64rem) {
+  :root[data-look="poster"] [data-slot="page-title"] {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+}
+
+/* Colour blocks around the page. */
+:root[data-look="poster"] :is([data-slot="sidebar"], [data-slot="top-bar"]) {
+  background-color: var(--block);
+  border-color: var(--foreground);
+}
+
+:root[data-look="poster"] [data-slot="sidebar"] {
+  border-right-width: 2px;
+}
+
+:root[data-look="poster"] [data-slot="top-bar"] {
+  border-bottom-width: 2px;
+}
+
+:root[data-look="poster"] [data-slot="tab-bar"] {
+  border-top: 2px solid var(--foreground);
+}
+
+:root[data-look="poster"] [data-slot="sidebar-menu-button"] {
+  border: 2px solid transparent;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+:root[data-look="poster"] [data-slot="sidebar-menu-button"]:hover:not([aria-current]) {
+  border-color: var(--foreground);
+}
+
+:root[data-look="poster"] :is([data-slot="sidebar-menu-button"], [data-slot="tab-bar"] > *)[aria-current] {
+  background-color: var(--pop);
+  color: var(--pop-foreground);
+  font-weight: 700;
+}
+
+:root[data-look="poster"] :is([data-slot="sidebar-menu-button"], [data-slot="tab-bar"] > *)[aria-current] svg {
+  color: inherit;
+}
+
+:root[data-look="poster"] [data-slot="sidebar-menu-button"][aria-current] {
+  border-color: var(--foreground);
+}
+
+:root[data-look="poster"] [data-slot="sidebar-menu-button"][aria-current]:not(:focus-visible) {
+  box-shadow: 3px 3px 0 var(--hard);
+}
+
+/* Controls. */
+:root[data-look="poster"]
+  :is(
+    .group\/button:is(.bg-primary, .border-input),
+    [data-slot="select-trigger"],
+    [data-slot="toggle-group"],
+    [data-slot="checkbox"]
+  ),
+:root[data-look="poster"]
+  :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]):not(
+    :focus-visible,
+    :focus-within,
+    [aria-invalid="true"]
+  ) {
+  border-width: 2px;
+  border-color: var(--foreground);
+}
+
+:root[data-look="poster"] :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]) {
+  border-width: 2px;
+}
+
+:root[data-look="poster"] .group\/button {
+  font-weight: 600;
+}
+
+:root[data-look="poster"]
+  :is(
+    .group\/button.border-input,
+    [data-slot="input"],
+    [data-slot="input-group"],
+    [data-slot="textarea"],
+    [data-slot="toggle-group"]
+  ):not(:hover, [aria-expanded="true"]) {
+  background-color: var(--card);
+}
+
+/* The menu for light and dark has no outline, so it has no shadow. */
+:root[data-look="poster"] .bg-transparent.border-transparent.shadow-xs {
+  --control-shadow: 0 0 #0000;
+}
+
+/* A pressed button moves into its shadow. */
+:root[data-look="poster"] .group\/button:is(.bg-primary, .border-input):active:not(:disabled, [aria-haspopup]) {
+  --control-shadow: 0 0 #0000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-look="poster"] .group\/button:is(.bg-primary, .border-input):active:not(:disabled, [aria-haspopup]) {
+    translate: 2px 2px;
+  }
+}
+
+:root[data-look="poster"] [data-slot="toggle-group-item"] {
+  border-radius: 0;
+}
+
+:root[data-look="poster"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+  background-color: var(--foreground);
+  color: var(--background);
+  font-weight: 700;
+}
+
+:root[data-look="poster"] [data-slot="choice"] {
+  border-width: 2px;
+}
+
+:root[data-look="poster"] [data-slot="choice"][aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Table headers are a solid strip. */
+:root[data-look="poster"] [data-slot="card-header"] + * [data-slot="table"],
+:root[data-look="poster"] [data-slot="card-header"] + [data-slot="table-container"] {
+  margin-top: 0.625rem;
+}
+
+:root[data-look="poster"] [data-slot="table-header"] {
+  background-color: var(--strip);
+}
+
+:root[data-look="poster"] [data-slot="table-header"] [data-slot="table-row"] {
+  border-block: 2px solid var(--foreground);
+  background-color: transparent;
+}
+
+:root[data-look="poster"] [data-slot="table-head"] {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+/* Bars are outlined too. */
+:root[data-look="poster"] [data-slot="progress"] {
+  height: 0.875rem;
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  background-color: var(--card);
+}
+
+:root[data-look="poster"] [data-slot="progress"] > :first-child {
+  border-radius: 0;
+  box-shadow: 2px 0 0 var(--foreground);
+}
+
+:root[data-look="poster"] [data-slot="progress-indicator"]:not([data-slot="progress"] > *) {
+  height: 0.75rem;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
+}
+
+:root[data-look="poster"] [data-slot="chart-bar"] {
+  stroke: var(--foreground);
+  stroke-width: 1.5px;
+}
+
+:root[data-look="poster"] :is([data-slot="slider-thumb"], [data-slot="slider-track"]) {
+  border-radius: 0;
+}
+
+:root[data-look="poster"] button.text-link {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+/* The outline on this look's picture in Settings. */
+span[data-look="poster"] > span {
+  border: 2px solid var(--foreground);
+}

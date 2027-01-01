@@ -1,0 +1,238 @@
+/* A cloud console: white panels with a tinted strip for each heading, on a neutral canvas. One colour acts and another marks the place. */
+[data-look][data-look="edge"] {
+  --radius: 0.5rem;
+  --icon-radius: 0.5rem;
+  --spacing: 0.24rem;
+  --text-sm: 0.8125rem;
+  --control-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --popup-shadow: 0 8px 24px -4px rgb(0 0 0 / 0.14), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --body-font: "Inter Variable", sans-serif;
+  --heading-font: var(--body-font);
+}
+
+[data-look="edge"][data-theme="own"] {
+  /* The hue of buttons, links and spending, and how strong it is. The greys have none until you add some. */
+  --act: 260;
+  --vivid: 1;
+  --grey: 0;
+  --greys: 0;
+  --swatch: var(--brand);
+
+  --background: light-dark(oklch(1 0 0), oklch(0.17 calc(0.006 * var(--greys)) var(--grey)));
+  --foreground: light-dark(
+    oklch(0.205 calc(0.012 * var(--greys)) var(--grey)),
+    oklch(0.97 calc(0.012 * var(--greys)) var(--grey))
+  );
+  --card: light-dark(oklch(1 0 0), oklch(0.18 calc(0.007 * var(--greys)) var(--grey)));
+  --popover: light-dark(oklch(1 0 0), oklch(0.21 calc(0.009 * var(--greys)) var(--grey)));
+  --secondary: light-dark(
+    oklch(0.965 calc(0.008 * var(--greys)) var(--grey)),
+    oklch(0.269 calc(0.008 * var(--greys)) var(--grey))
+  );
+  --muted: light-dark(
+    oklch(0.96 calc(0.008 * var(--greys)) var(--grey)),
+    oklch(0.255 calc(0.008 * var(--greys)) var(--grey))
+  );
+  --muted-foreground: light-dark(
+    oklch(0.5 calc(0.016 * var(--greys)) var(--grey)),
+    oklch(0.72 calc(0.016 * var(--greys)) var(--grey))
+  );
+  --accent: light-dark(
+    oklch(0.96 calc(0.012 * var(--greys)) var(--grey)),
+    oklch(0.28 calc(0.012 * var(--greys)) var(--grey))
+  );
+  --border: light-dark(
+    oklch(0.915 calc(0.008 * var(--greys)) var(--grey)),
+    oklch(0.28 calc(0.008 * var(--greys)) var(--grey))
+  );
+  --input: light-dark(
+    oklch(0.87 calc(0.01 * var(--greys)) var(--grey)),
+    oklch(0.35 calc(0.01 * var(--greys)) var(--grey))
+  );
+  --ring: light-dark(oklch(0.6 calc(0.2 * var(--vivid)) var(--act)), oklch(0.66 calc(0.17 * var(--vivid)) var(--act)));
+  --sidebar: light-dark(
+    oklch(0.9875 calc(0.006 * var(--greys)) var(--grey)),
+    oklch(0.12 calc(0.006 * var(--greys)) var(--grey))
+  );
+  --sidebar-accent: light-dark(
+    oklch(0.925 calc(0.012 * var(--greys)) var(--grey)),
+    oklch(0.26 calc(0.012 * var(--greys)) var(--grey))
+  );
+  --sidebar-border: light-dark(
+    oklch(0.915 calc(0.008 * var(--greys)) var(--grey)),
+    oklch(0.25 calc(0.008 * var(--greys)) var(--grey))
+  );
+  --primary: light-dark(
+    oklch(0.56 calc(0.23 * var(--vivid)) var(--act)),
+    oklch(0.54 calc(0.21 * var(--vivid)) var(--act))
+  );
+  --primary-foreground: oklch(1 0 0);
+  --link: light-dark(
+    oklch(0.46 calc(0.19 * var(--vivid)) var(--act)),
+    oklch(0.73 calc(0.15 * var(--vivid)) var(--act))
+  );
+  --destructive: light-dark(oklch(0.53 0.215 27.5), oklch(0.704 0.191 22.2));
+  --warning: light-dark(oklch(0.52 0.125 57.5), oklch(0.78 0.15 65));
+  --cash-income: light-dark(oklch(0.596 0.145 163.2), oklch(0.72 0.16 163.2));
+  --positive: light-dark(oklch(0.48 0.11 166), oklch(0.78 0.16 163.2));
+  --cash-spending: light-dark(
+    oklch(0.67 calc(0.15 * var(--vivid)) var(--act)),
+    oklch(0.6 calc(0.15 * var(--vivid)) var(--act))
+  );
+  --cash-fixed: light-dark(
+    oklch(0.42 calc(0.17 * var(--vivid)) var(--act)),
+    oklch(0.83 calc(0.08 * var(--vivid)) var(--act))
+  );
+  --cash-cumulative: var(--brand);
+  --brand: oklch(0.673 0.215 28.9);
+  --brand-foreground: oklch(1 0 0);
+}
+
+[data-look="edge"][data-variant="iris"] {
+  --act: 285;
+  --vivid: 0.95;
+  --brand: oklch(0.66 0.21 312);
+}
+
+[data-look="edge"][data-variant="teal"] {
+  --act: 235;
+  --vivid: 0.58;
+  --brand: oklch(0.68 0.12 190);
+}
+
+[data-look="edge"][data-variant="rose"] {
+  --act: 325;
+  --vivid: 0.85;
+  --brand: oklch(0.67 0.22 355);
+}
+
+/* Buttons are ink on a light page and paper on a dark one. */
+[data-look="edge"][data-variant="slate"][data-theme] {
+  --act: 255;
+  --vivid: 0.2;
+  --brand: light-dark(oklch(0.45 0.03 255), oklch(0.7 0.03 255));
+  --primary: light-dark(oklch(0.28 0.025 255), oklch(0.93 0.008 255));
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.2 0.02 255));
+}
+
+:root[data-look="edge"] {
+  --strip: color-mix(in oklab, var(--card), var(--muted) 55%);
+}
+
+:root[data-look="edge"] :is([data-slot="card"], [data-slot="dialog-content"]) {
+  border-radius: var(--radius);
+}
+
+:root[data-look="edge"] [data-slot="page-title"] {
+  font-size: 1.625rem;
+  letter-spacing: -0.022em;
+}
+
+/* The navigation is a shade darker than the canvas. */
+:root[data-look="edge"] [data-slot="sidebar"] {
+  background-color: color-mix(in oklab, var(--sidebar), var(--sidebar-accent) 32%);
+}
+
+:root[data-look="edge"] [data-slot="sidebar-menu-button"][aria-current] svg,
+:root[data-look="edge"] [data-slot="tab-bar"] > [aria-current] svg {
+  color: var(--brand);
+}
+
+@media (width >= 64rem) {
+  :root[data-look="edge"] [data-slot="sidebar-menu-button"] {
+    height: 2rem;
+  }
+}
+
+/* Headings sit in a strip across the panel. The margins undo the panel's own padding. */
+:root[data-look="edge"] [data-slot="card-header"] {
+  --pad: calc(var(--spacing) * 4);
+  min-height: 2.75rem;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad);
+  padding: 0.3rem var(--pad);
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background-color: var(--strip);
+}
+
+:root[data-look="edge"] [data-slot="card"].overflow-clip > [data-slot="card-header"] {
+  margin-inline: 0;
+  margin-bottom: 0;
+}
+
+@media (width >= 40rem) {
+  :root[data-look="edge"] [data-slot="card-header"] {
+    --pad: calc(var(--spacing) * 5);
+  }
+  :root[data-look="edge"] [data-slot="card"].overflow-clip > [data-slot="card-header"] {
+    margin-top: calc(var(--spacing) * -4);
+  }
+}
+
+:root[data-look="edge"] [data-slot="card-title"] {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+/* Outline buttons and fields are solid, so they stand out on the strip. */
+:root[data-look="edge"]
+  :is(
+    [data-slot="input"],
+    [data-slot="input-group"],
+    :is([data-slot="button"], [data-slot="popover-trigger"]).border-input:not(:hover, [aria-expanded="true"])
+  ) {
+  background-color: var(--card);
+}
+
+:root[data-look="edge"] [data-slot="button"].bg-primary {
+  --tw-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+/* Choices are a recessed track, and the chosen one is a white pill on it. */
+:root[data-look="edge"] [data-slot="toggle-group"] {
+  gap: 2px;
+  padding: 2px;
+  border-color: transparent;
+  background-color: var(--muted);
+  --tw-shadow: inset 0 0 0 1px var(--border);
+}
+
+:root[data-look="edge"] [data-slot="toggle-group-item"] {
+  height: 1.75rem;
+  border-radius: calc(var(--radius) * 0.6);
+}
+
+:root[data-look="edge"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+  background-color: light-dark(var(--card), color-mix(in oklab, var(--muted), var(--foreground) 14%));
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+:root[data-look="edge"] [data-slot="toggle-group-item"]:focus-visible {
+  outline: 2px solid var(--ring);
+}
+
+:root[data-look="edge"] [data-slot="table-header"] {
+  background-color: var(--strip);
+}
+
+:root[data-look="edge"] [data-slot="table-head"] {
+  height: 2.125rem;
+  font-weight: 500;
+}
+
+:root[data-look="edge"]
+  :is([data-slot="progress"], [data-slot="progress"] > :first-child, [data-slot="progress-indicator"]) {
+  border-radius: 999px;
+}
+
+:root[data-look="edge"] [data-slot="chart-bar"] {
+  rx: 2px;
+}
+
+/* The light or dark menu is a plain icon, like the buttons beside it. */
+:root[data-look="edge"] [data-slot="sidebar"] button.border-transparent.shadow-xs {
+  --tw-shadow: 0 0 #0000;
+}

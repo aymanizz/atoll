@@ -1,0 +1,97 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    // The shadcn CLI generates components/ui in its own style.
+    "includes": ["**", "!src/components/ui", "!**/*.md", "!**/*.svg"]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "arrowParentheses": "asNeeded" } },
+  "tailwind": { "stylesheet": "./src/styles.css" },
+  "assist": { "actions": { "source": { "organizeImports": "off" } } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "correctness": { "noUnusedImports": "error", "noUnusedVariables": "error" },
+      // Assertions mark values that surrounding code guarantees. TypeScript still checks everything else.
+      "style": { "noNonNullAssertion": "off" },
+      // Biome's Tailwind rules are experimental, so review them when upgrading.
+      "nursery": {
+        "noTailwindConflictingClasses": "error",
+        "noTailwindLegacyImportant": "error",
+        "noTailwindLegacyUtilities": "error",
+        "noTailwindRawColors": "error",
+        "useTailwindShorthandClasses": "error",
+        "useTailwindSortedClasses": "error"
+      }
+    }
+  },
+  // The dashboard and Worker only share code through shared/.
+  "overrides": [
+    {
+      // Grouped by section of the page, so selectors are not in order of specificity.
+      "includes": ["site/*.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    },
+    {
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/worker/**"], "message": "The dashboard cannot import Worker code. Use shared/." }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // One file gives AI assistants the dashboard's own figures.
+      "includes": ["worker/**", "!worker/mcp/calculations.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/src/**"], "message": "The Worker cannot import dashboard code. Use shared/." }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/src/**", "**/worker/**"],
+                    "message": "Shared code cannot depend on the dashboard or Worker."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // Query results have no stable IDs, can repeat column names and are replaced as a whole.
+      "includes": ["src/sql/QueryResults.tsx"],
+      "linter": { "rules": { "suspicious": { "noArrayIndexKey": "off" } } }
+    }
+  ]
+}

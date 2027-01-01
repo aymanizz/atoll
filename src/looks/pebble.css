@@ -1,0 +1,273 @@
+/* Round, soft and friendly. White pebbles without outlines float on a tinted canvas, and every control is a pill. */
+@import "@fontsource-variable/nunito";
+
+/* The attribute is named twice to come before the defaults in styles.css. */
+[data-look="pebble"][data-look] {
+  /* Cards come out at 1.5rem, and menu items at 0.64rem. */
+  --radius: 1.07rem;
+  --icon-radius: 0.9rem;
+  --spacing: 0.26rem;
+  --soft: var(--pebble-shadow);
+  --control-shadow: 0 0 #0000;
+  --card-shadow: 0 1px 2px -1px var(--soft), 0 14px 36px -10px var(--soft);
+  --popup-shadow: 0 2px 6px -2px var(--soft), 0 20px 50px -8px var(--soft), 0 8px 20px -8px var(--soft);
+  --body-font: "Nunito Variable", ui-rounded, sans-serif;
+}
+
+[data-look="pebble"][data-theme="own"] {
+  /* A flavour is five hues: the canvas by day and night, the text, the buttons, and links with spending. */
+  --day: 68;
+  --night: 325;
+  --ink: 335;
+  --zest: 42;
+  --berry: 308;
+  /* How strong the page, the night and the text are. */
+  --tone: 1;
+  --swatch: var(--sidebar);
+  --pebble-shadow: light-dark(
+    oklch(0.4 calc(0.09 * var(--tone)) var(--ink) / 0.13),
+    oklch(0.1 calc(0.04 * var(--tone)) var(--night) / 0.5)
+  );
+
+  --background: light-dark(
+    oklch(0.985 calc(0.01 * var(--tone)) var(--day)),
+    oklch(0.235 calc(0.045 * var(--tone)) var(--night))
+  );
+  --foreground: light-dark(
+    oklch(0.29 calc(0.08 * var(--tone)) var(--ink)),
+    oklch(0.96 calc(0.015 * var(--tone)) var(--day))
+  );
+  --card: light-dark(
+    oklch(0.998 calc(0.002 * var(--tone)) var(--day)),
+    oklch(0.295 calc(0.05 * var(--tone)) var(--night))
+  );
+  --popover: light-dark(
+    oklch(0.998 calc(0.002 * var(--tone)) var(--day)),
+    oklch(0.335 calc(0.055 * var(--tone)) var(--night))
+  );
+  --secondary: light-dark(
+    oklch(0.955 calc(0.022 * var(--tone)) var(--day)),
+    oklch(0.365 calc(0.055 * var(--tone)) var(--night))
+  );
+  --muted: light-dark(
+    oklch(0.95 calc(0.024 * var(--tone)) var(--day)),
+    oklch(0.375 calc(0.055 * var(--tone)) var(--night))
+  );
+  --muted-foreground: light-dark(
+    oklch(0.48 calc(0.055 * var(--tone)) var(--ink)),
+    oklch(0.79 calc(0.035 * var(--tone)) var(--ink))
+  );
+  --accent: light-dark(
+    oklch(0.94 calc(0.035 * var(--tone)) var(--day)),
+    oklch(0.41 calc(0.065 * var(--tone)) var(--night))
+  );
+  --border: light-dark(
+    oklch(0.93 calc(0.02 * var(--tone)) var(--day)),
+    oklch(0.93 calc(0.04 * var(--tone)) var(--night) / 0.12)
+  );
+  --input: light-dark(
+    oklch(0.87 calc(0.035 * var(--tone)) var(--day)),
+    oklch(0.93 calc(0.04 * var(--tone)) var(--night) / 0.24)
+  );
+  --ring: light-dark(oklch(0.64 0.17 var(--zest)), oklch(0.77 0.14 var(--zest)));
+
+  --sidebar: light-dark(
+    oklch(0.958 calc(0.027 * var(--tone)) var(--day)),
+    oklch(0.225 calc(0.045 * var(--tone)) var(--night))
+  );
+  --sidebar-accent: light-dark(oklch(0.89 0.07 var(--zest)), oklch(0.4 0.08 var(--zest)));
+  --sidebar-border: var(--border);
+
+  --primary: light-dark(oklch(0.745 0.155 var(--zest)), oklch(0.77 0.14 var(--zest)));
+  --primary-foreground: oklch(0.25 calc(0.08 * var(--tone)) var(--ink));
+  --link: light-dark(oklch(0.5 0.17 var(--berry)), oklch(0.83 0.1 var(--berry)));
+  --destructive: light-dark(oklch(0.53 0.215 10), oklch(0.76 0.15 8));
+  --warning: light-dark(oklch(0.51 0.11 65), oklch(0.85 0.13 85));
+
+  --cash-income: light-dark(oklch(0.63 0.125 167), oklch(0.8 0.13 167));
+  --positive: light-dark(oklch(0.48 0.105 167), oklch(0.83 0.13 167));
+  --cash-spending: light-dark(oklch(0.7 0.125 var(--berry)), oklch(0.7 0.12 var(--berry)));
+  --cash-fixed: light-dark(oklch(0.42 0.12 var(--berry)), oklch(0.89 0.06 var(--berry)));
+  --cash-cumulative: light-dark(
+    oklch(0.38 calc(0.11 * var(--tone)) var(--ink)),
+    oklch(0.92 calc(0.05 * var(--tone)) var(--day))
+  );
+}
+
+[data-look="pebble"][data-variant="mint"] {
+  --day: 165;
+  --night: 200;
+  --ink: 210;
+  --zest: 28;
+  --berry: 245;
+}
+
+[data-look="pebble"][data-variant="blueberry"] {
+  --day: 270;
+  --night: 275;
+  --ink: 278;
+  --zest: 300;
+  --berry: 262;
+}
+
+/* Cocoa with yellow buttons, which are lighter than the others. */
+[data-look="pebble"][data-variant="lemon"][data-theme] {
+  --day: 98;
+  --night: 55;
+  --ink: 50;
+  --berry: 285;
+  --ring: light-dark(oklch(0.62 0.13 85), oklch(0.85 0.15 92));
+  --sidebar-accent: light-dark(oklch(0.91 0.09 95), oklch(0.42 0.07 85));
+  --primary: light-dark(oklch(0.86 0.165 92), oklch(0.87 0.155 94));
+}
+
+[data-look="pebble"][data-variant="strawberry"] {
+  --day: 5;
+  --night: 355;
+  --ink: 0;
+  --zest: 352;
+  --berry: 330;
+}
+
+:root[data-look="pebble"] body {
+  background-color: var(--sidebar);
+}
+
+:root[data-look="pebble"] :is([data-slot="card"], [data-slot="sidebar"], [data-slot="top-bar"]) {
+  border-color: transparent;
+}
+
+:root[data-look="pebble"] :is([data-slot="sidebar"], [data-slot="top-bar"]) {
+  background-color: var(--sidebar);
+}
+
+/* Nunito is light for its size, so everything goes up a weight. */
+:root[data-look="pebble"] body {
+  font-weight: 500;
+}
+
+:root[data-look="pebble"] .font-medium {
+  font-weight: 700;
+}
+
+:root[data-look="pebble"] :is([data-slot="page-title"], [data-slot="card-title"], .font-heading, .font-semibold) {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+:root[data-look="pebble"] [data-slot="card-title"] {
+  font-size: 1.0625rem;
+}
+
+@media (width >= 64rem) {
+  :root[data-look="pebble"] [data-slot="page-title"] {
+    font-size: 1.875rem;
+  }
+}
+
+/* Pills. */
+:root[data-look="pebble"]
+  :is(
+    .group\/button,
+    [data-slot="input"],
+    [data-slot="select-trigger"],
+    [data-slot="input-group"]:not(:has(textarea)),
+    [data-slot="toggle"],
+    [data-slot="toggle-group"],
+    [data-slot="toggle-group-item"],
+    [data-slot="sidebar-menu-button"],
+    [data-slot="slider-track"],
+    [data-slot="slider-thumb"]
+  ) {
+  border-radius: 999px;
+}
+
+:root[data-look="pebble"] [data-slot="checkbox"] {
+  border-radius: 0.4rem;
+}
+
+/* Fields are filled, and show their outline when in use. */
+:root[data-look="pebble"]
+  :is([data-slot="select-trigger"], .group\/button.border-input):not(:hover, [aria-expanded="true"]) {
+  background-color: var(--card);
+}
+
+:root[data-look="pebble"]
+  [data-slot="card"]
+  :is([data-slot="select-trigger"], .group\/button.border-input, [data-slot="input-group"], [data-slot="input"]):not(
+    :hover,
+    [aria-expanded="true"]
+  ) {
+  background-color: color-mix(in oklab, var(--muted) 55%, var(--card));
+}
+
+/* The chosen item is a pebble in a tray. */
+:root[data-look="pebble"] [data-slot="toggle-group"] {
+  padding: 2px;
+  border-color: transparent;
+  background-color: var(--muted);
+}
+
+:root[data-look="pebble"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+  background-color: color-mix(in oklab, var(--primary) 26%, var(--card));
+  font-weight: 700;
+}
+
+:root[data-look="pebble"] [data-slot="sidebar-menu-button"] {
+  padding-inline: 0.875rem;
+  font-weight: 600;
+}
+
+:root[data-look="pebble"] [data-slot="sidebar-menu-button"][aria-current] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 800;
+}
+
+:root[data-look="pebble"] [data-slot="sidebar-menu-button"][aria-current] svg {
+  color: inherit;
+}
+
+:root[data-look="pebble"] [data-slot="tab-bar"] {
+  border-color: transparent;
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: 0 -10px 30px -8px var(--soft);
+}
+
+:root[data-look="pebble"] [data-slot="tab-bar"] > :is(a, button) {
+  border-radius: 1.5rem;
+  font-weight: 700;
+}
+
+/* The open page's icon sits in a pill. */
+:root[data-look="pebble"] [data-slot="tab-bar"] > [aria-current] svg {
+  box-sizing: content-box;
+  padding: 0.1875rem 0.875rem;
+  margin-block: -0.1875rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Chunky bars. */
+:root[data-look="pebble"] :is([data-slot="progress"], [data-slot="progress-indicator"]) {
+  height: 0.75rem;
+  border-radius: 999px;
+}
+
+:root[data-look="pebble"] [data-slot="progress"] > :first-child {
+  border-radius: 999px;
+}
+
+:root[data-look="pebble"] [data-slot="chart-bar"] {
+  rx: 5px;
+}
+
+:root[data-look="pebble"] [data-slot="table-head"] {
+  font-weight: 700;
+}
+
+/* A soft veil in place of a black one. */
+:root[data-look="pebble"] [data-slot="dialog-overlay"] {
+  background-color: color-mix(in oklab, light-dark(var(--foreground), var(--sidebar)) 45%, transparent);
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "lib": ["ES2024"],
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "scripts", "installer", "src/sql/bundle.ts", "demo/vite.config.ts", "site"],
+  "exclude": [
+    "installer/worker.ts",
+    "installer/page.tsx",
+    "site/page.tsx",
+    "site/components.tsx",
+    "site/theme-menu.tsx"
+  ]
+}

@@ -1,0 +1,30 @@
+# Copy to terraform.tfvars, which Git ignores.
+
+allowed_email      = "you@example.com"
+dashboard_hostname = "fin.example.com"
+
+# The Cloudflare zone that holds your hostnames.
+zone_name = "example.com"
+
+# Without a domain, leave out zone_name and use the account ID and workers.dev addresses instead.
+# account_id         = "00000000000000000000000000000000"
+# dashboard_hostname = "atoll.example.workers.dev"
+
+# Optional: the demo and landing site. Each gets its own private Access application.
+# demo_hostname = "atoll-demo.example.com"
+# site_hostname = "atoll-site.example.com"
+
+# Optional: how the applications look in the Access App Launcher.
+# dashboard_name = "Atoll"
+# logo_url       = "https://static.example.com/mark.svg"
+
+# How long a sign-in lasts. The default is 30m.
+# session_duration = "6h"
+
+# Optional: lets Monzo report changes as they happen. Make a key with: openssl rand -hex 32
+# Give the Worker the same key, as the secret WEBHOOK_KEY.
+# webhook_key = ""
+
+# Optional: lets AI assistants connect. Apps on your own computer always can, so use [] for only those.
+# Give the Worker the output mcp_audience, as the secret ACCESS_MCP_AUD.
+# mcp_redirect_uris = ["https://assistant.example.com/callback"]

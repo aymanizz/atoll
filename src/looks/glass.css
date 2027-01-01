@@ -1,0 +1,329 @@
+/* Frosted panels over a soft mesh of colour. The mesh and the greys follow one hue, which is chosen in Settings. */
+
+/* The attribute is named twice to come before the defaults in styles.css. */
+[data-look="glass"][data-look] {
+  --radius: 1rem;
+  --icon-radius: 0.6rem;
+  --spacing: 0.255rem;
+  /* How much of their own colour panels, bars and popups keep. The rest shows what is behind them. */
+  --panel-cover: 62%;
+  --bar-cover: 50%;
+  --popup-cover: 78%;
+  /* The light that catches an edge. */
+  --glint: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.2));
+  --rim: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.12));
+  --shade: light-dark(rgb(20 20 60 / 0.1), rgb(0 0 0 / 0.35));
+  --control-shadow: inset 0 1px 0 var(--rim), 0 1px 3px -1px var(--shade);
+  --card-shadow: inset 0 1px 0 var(--glint), 0 12px 32px -12px var(--shade);
+  --popup-shadow: inset 0 1px 0 var(--glint), 0 4px 12px -4px var(--shade), 0 24px 60px -12px var(--shade);
+  --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  /* The mesh: five lights around the button's hue, all of one lightness so that text reads the same over each. */
+  --light-1: light-dark(
+    oklch(from var(--primary) 0.87 calc(c * 0.42) h),
+    oklch(from var(--primary) 0.36 calc(c * 0.62) h)
+  );
+  --light-2: light-dark(
+    oklch(from var(--primary) 0.87 calc(c * 0.5) calc(h + 55)),
+    oklch(from var(--primary) 0.33 calc(c * 0.65) calc(h + 55))
+  );
+  --light-3: light-dark(
+    oklch(from var(--primary) 0.89 calc(c * 0.45) calc(h + 105)),
+    oklch(from var(--primary) 0.34 calc(c * 0.5) calc(h + 95))
+  );
+  --light-4: light-dark(
+    oklch(from var(--primary) 0.9 calc(c * 0.4) calc(h - 65)),
+    oklch(from var(--primary) 0.34 calc(c * 0.4) calc(h - 60))
+  );
+  --light-5: light-dark(
+    oklch(from var(--primary) 0.92 calc(c * 0.35) calc(h + 155)),
+    oklch(from var(--primary) 0.29 calc(c * 0.5) calc(h + 25))
+  );
+  --mesh:
+    radial-gradient(ellipse 55% 60% at 8% 12%, var(--light-1), transparent 72%),
+    radial-gradient(ellipse 60% 55% at 78% 4%, var(--light-2), transparent 72%),
+    radial-gradient(ellipse 55% 65% at 98% 58%, var(--light-3), transparent 72%),
+    radial-gradient(ellipse 65% 60% at 52% 102%, var(--light-4), transparent 72%),
+    radial-gradient(ellipse 55% 60% at 2% 88%, var(--light-2), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 46% 46%, var(--light-5), transparent 75%);
+}
+
+[data-look="glass"][data-variant="clear"] {
+  --panel-cover: 38%;
+  --bar-cover: 32%;
+  --popup-cover: 70%;
+}
+
+[data-look="glass"][data-variant="milky"] {
+  --panel-cover: 84%;
+  --bar-cover: 74%;
+  --popup-cover: 92%;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-look="glass"][data-look] {
+    --panel-cover: 100%;
+    --bar-cover: 100%;
+    --popup-cover: 100%;
+  }
+}
+
+[data-look="glass"][data-theme="own"] {
+  /* src/look-style.ts replaces these when another hue is chosen. */
+  --glass-hue: 264;
+  --glass-chroma: 0.21;
+  --glass-bars: 0.13;
+  --glass-greys: 1;
+  --grey: calc(var(--glass-hue) + 16);
+
+  --background: light-dark(
+    oklch(0.975 calc(0.012 * var(--glass-greys)) var(--grey)),
+    oklch(0.2 calc(0.035 * var(--glass-greys)) var(--grey))
+  );
+  --foreground: light-dark(
+    oklch(0.2 calc(0.03 * var(--glass-greys)) var(--grey)),
+    oklch(0.98 calc(0.005 * var(--glass-greys)) var(--grey))
+  );
+  --card: light-dark(oklch(1 0 0), oklch(0.3 calc(0.035 * var(--glass-greys)) var(--grey)));
+  --popover: light-dark(
+    oklch(0.99 calc(0.004 * var(--glass-greys)) var(--grey)),
+    oklch(0.3 calc(0.035 * var(--glass-greys)) var(--grey))
+  );
+  --secondary: light-dark(oklch(0.4 calc(0.05 * var(--glass-greys)) var(--grey) / 0.1), oklch(1 0 0 / 0.12));
+  --muted: light-dark(oklch(0.4 calc(0.05 * var(--glass-greys)) var(--grey) / 0.09), oklch(1 0 0 / 0.11));
+  --muted-foreground: light-dark(
+    oklch(0.42 calc(0.035 * var(--glass-greys)) var(--grey)),
+    oklch(0.83 calc(0.02 * var(--glass-greys)) var(--grey))
+  );
+  --accent: light-dark(oklch(0.4 calc(0.05 * var(--glass-greys)) var(--grey) / 0.1), oklch(1 0 0 / 0.14));
+  --border: light-dark(oklch(0.3 calc(0.05 * var(--glass-greys)) var(--grey) / 0.12), oklch(1 0 0 / 0.12));
+  --input: light-dark(oklch(0.3 calc(0.05 * var(--glass-greys)) var(--grey) / 0.2), oklch(1 0 0 / 0.22));
+  --ring: light-dark(
+    oklch(0.55 calc(var(--glass-chroma) * 0.95) var(--glass-hue)),
+    oklch(0.75 calc(var(--glass-chroma) * 0.62) var(--glass-hue))
+  );
+
+  --sidebar: light-dark(
+    oklch(0.93 calc(0.025 * var(--glass-greys)) var(--grey)),
+    oklch(0.2 calc(0.045 * var(--glass-greys)) var(--grey))
+  );
+  --sidebar-accent: var(--accent);
+  --sidebar-border: var(--border);
+
+  --primary: oklch(0.54 var(--glass-chroma) var(--glass-hue));
+  --primary-foreground: oklch(1 0 0);
+  --link: light-dark(
+    oklch(0.455 calc(var(--glass-chroma) * 0.95) var(--glass-hue)),
+    oklch(0.82 calc(var(--glass-chroma) * 0.48) var(--glass-hue))
+  );
+  --destructive: light-dark(oklch(0.475 0.195 24), oklch(0.77 0.14 20));
+  --warning: light-dark(oklch(0.465 0.105 65), oklch(0.85 0.13 85));
+
+  --cash-income: light-dark(oklch(0.6 0.13 172), oklch(0.8 0.14 172));
+  --positive: light-dark(oklch(0.44 0.105 168), oklch(0.85 0.14 168));
+  --cash-spending: light-dark(
+    oklch(0.62 var(--glass-bars) var(--glass-hue)),
+    oklch(0.72 var(--glass-bars) var(--glass-hue))
+  );
+  --cash-fixed: light-dark(
+    oklch(0.38 var(--glass-bars) var(--glass-hue)),
+    oklch(0.9 calc(var(--glass-bars) * 0.4) var(--glass-hue))
+  );
+  --cash-cumulative: light-dark(oklch(0.36 0.09 200), oklch(0.93 0.05 190));
+}
+
+/* Behind everything, and still while the page scrolls. */
+:root[data-look="glass"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--mesh);
+  pointer-events: none;
+}
+
+/*
+ * Only the still mesh is behind a card, so a card needs no blur. That also keeps a chart's tooltip above the next card,
+ * and lets the tooltip blur the chart. Bars and popups have moving content behind them, and are frosted.
+ */
+:root[data-look="glass"] [data-slot="card"] {
+  border-color: var(--rim);
+  background-color: color-mix(in oklab, var(--card) var(--panel-cover), transparent);
+}
+
+:root[data-look="glass"] :is([data-slot="sidebar"], [data-slot="top-bar"], [data-slot="tab-bar"]) {
+  border-color: var(--rim);
+  background-color: color-mix(in oklab, var(--card) var(--bar-cover), transparent);
+  backdrop-filter: blur(28px) saturate(1.7);
+}
+
+:root[data-look="glass"] [data-slot="tab-bar"] {
+  background-color: color-mix(in oklab, var(--card) var(--popup-cover), transparent);
+}
+
+:root[data-look="glass"]
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="dialog-content"],
+    [data-slot="card"][data-floating]
+  ),
+:root[data-look="glass"] [data-slot="card"] .bg-popover {
+  background-color: color-mix(in oklab, var(--popover) var(--popup-cover), transparent);
+  backdrop-filter: blur(32px) saturate(1.8);
+}
+
+:root[data-look="glass"] [data-slot="dialog-overlay"] {
+  background-color: rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(6px);
+}
+
+/* The sidebar floats beside the page. */
+@media (width >= 64rem) {
+  :root[data-look="glass"] [data-slot="sidebar"] {
+    top: 0.75rem;
+    height: calc(100vh - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border: 1px solid var(--rim);
+    border-radius: 1.5rem;
+    box-shadow: var(--card-shadow);
+  }
+
+  :root[data-look="glass"] [data-slot="page-title"] {
+    font-size: 2rem;
+  }
+}
+
+/* The tab bar floats above the end of the page. */
+@media (width < 64rem) {
+  :root[data-look="glass"] [data-slot="tab-bar"] {
+    inset-inline: calc(0.75rem + var(--safe-left)) calc(0.75rem + var(--safe-right));
+    bottom: calc(0.625rem + var(--safe-bottom));
+    height: 4rem;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 0.25rem;
+    border: 1px solid var(--rim);
+    border-radius: 2rem;
+    box-shadow: var(--popup-shadow);
+  }
+
+  :root[data-look="glass"] [data-slot="tab-bar"] > :is(a, button) {
+    border-radius: 1.75rem;
+  }
+
+  :root[data-look="glass"] [data-slot="tab-bar"] > [aria-current] {
+    background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+}
+
+:root[data-look="glass"] :is([data-slot="page-title"], [data-slot="card-title"], .font-heading) {
+  letter-spacing: -0.022em;
+}
+
+:root[data-look="glass"] [data-slot="page-title"] {
+  font-weight: 700;
+}
+
+:root[data-look="glass"] [data-slot="sidebar-menu-button"][aria-current] {
+  background-color: light-dark(
+    color-mix(in oklab, var(--card) 75%, transparent),
+    color-mix(in oklab, var(--foreground) 16%, transparent)
+  );
+  box-shadow: var(--control-shadow);
+}
+
+:root[data-look="glass"] [data-slot="sidebar-menu-button"][aria-current]:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+/* The menu for light and dark has no outline, so it has no shadow. */
+:root[data-look="glass"] .bg-transparent.border-transparent.shadow-xs {
+  --control-shadow: 0 0 #0000;
+}
+
+/* Controls are clearer pieces of the same glass. */
+:root[data-look="glass"]
+  :is(
+    [data-slot="select-trigger"],
+    .group\/button.border-input,
+    [data-slot="input"],
+    [data-slot="input-group"],
+    [data-slot="textarea"]
+  ):not(:hover, [aria-expanded="true"]) {
+  background-color: color-mix(in oklab, var(--card) 45%, transparent);
+}
+
+:root[data-look="glass"]
+  :is(
+    .group\/button,
+    [data-slot="select-trigger"],
+    [data-slot="input"],
+    [data-slot="input-group"]:not(:has(textarea))
+  ) {
+  border-radius: 999px;
+}
+
+:root[data-look="glass"] [data-slot="toggle-group"] {
+  padding: 2px;
+  border-color: transparent;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+  box-shadow: none;
+}
+
+:root[data-look="glass"] [data-slot="toggle-group-item"] {
+  border-radius: 999px;
+}
+
+:root[data-look="glass"] [data-slot="toggle-group-item"][aria-pressed="true"]:not(:focus-visible) {
+  background-color: light-dark(var(--card), color-mix(in oklab, var(--foreground) 22%, transparent));
+  box-shadow: 0 1px 4px -1px var(--shade);
+}
+
+:root[data-look="glass"] [data-slot="checkbox"] {
+  border-radius: 0.375rem;
+}
+
+:root[data-look="glass"]
+  :is(
+    [data-slot="progress"],
+    [data-slot="progress"] > :first-child,
+    [data-slot="progress-indicator"],
+    [data-slot="slider-thumb"]
+  ) {
+  border-radius: 999px;
+}
+
+:root[data-look="glass"] [data-slot="chart-bar"] {
+  rx: 3px;
+}
+
+/* The colour slider shows every hue. */
+:root[data-look="glass"] [data-slot="slider"][data-hue] [data-slot="slider-track"] {
+  height: 0.75rem;
+  border-radius: 999px;
+  background-image: linear-gradient(to right in oklch longer hue, oklch(0.7 0.15 0), oklch(0.7 0.15 360));
+}
+
+:root[data-look="glass"] [data-slot="slider"][data-hue] [data-slot="slider-range"] {
+  background-color: transparent;
+}
+
+:root[data-look="glass"] [data-slot="slider"][data-hue] [data-slot="slider-thumb"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid oklch(1 0 0);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+}
+
+/* Settings shows this look in a small frame, which has no page behind it. */
+span[data-look="glass"] {
+  background-image: var(--mesh);
+}
+
+span[data-look="glass"] > span {
+  border-color: var(--rim);
+  background-color: color-mix(in oklab, var(--card) var(--panel-cover), transparent);
+}

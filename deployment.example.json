@@ -1,0 +1,10 @@
+{
+  "accountId": "00000000000000000000000000000000",
+  "dashboard": { "hostname": "fin.example.com" },
+  "demo": { "hostname": "atoll-demo.example.com" },
+  "site": {
+    "hostname": "atoll-site.example.com",
+    "repoUrl": "https://github.com/example/atoll",
+    "supportUrl": "https://ko-fi.com/example"
+  }
+}
