@@ -28,11 +28,30 @@ variable "redirect_uris" {
   nullable    = false
 }
 
+variable "logo_uri" {
+  description = "A picture for Cloudflare's approval page, at an address that opens without signing in. Needed before the registration can be public."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.logo_uri == null || can(regex("^https://", var.logo_uri))
+    error_message = "The logo's address must start with https://."
+  }
+}
+
+locals {
+  hostname = regex("^https://([^/]+)/", var.redirect_uris[0])[0]
+}
+
 # Private, because visibility is not set: only members of this account can approve it. Making it public is permanent.
 resource "cloudflare_oauth_client" "installer" {
   account_id    = var.account_id
   client_name   = "Atoll installer"
   redirect_uris = var.redirect_uris
+  logo_uri      = var.logo_uri
+
+  # Cloudflare asks for proof that you own this domain before the registration can be public. After that, it is fixed.
+  client_uri = "https://${local.hostname}"
 
   # Access lasts for one short sign-in, as there is no refresh token. PKCE replaces a client secret.
   grant_types                = ["authorization_code"]
@@ -64,7 +83,7 @@ resource "cloudflare_zero_trust_access_application" "version_file" {
   account_id           = var.account_id
   name                 = "Atoll version file"
   type                 = "self_hosted"
-  domain               = "${regex("^https://([^/]+)/", var.redirect_uris[0])[0]}/install/version.json"
+  domain               = "${local.hostname}/install/version.json"
   app_launcher_visible = false
 
   policies = [{
@@ -73,6 +92,11 @@ resource "cloudflare_zero_trust_access_application" "version_file" {
     precedence = 1
     include    = [{ everyone = {} }]
   }]
+}
+
+output "domain_verification" {
+  description = "How far Cloudflare is with checking the domain."
+  value       = cloudflare_oauth_client.installer.client_uri_verification
 }
 
 output "client_id" {
