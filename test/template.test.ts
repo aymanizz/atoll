@@ -38,6 +38,10 @@ const exampleTeams = ['example', 'your-team', 'unit-test', 'other', 'wrong'].map
 );
 const repositoryOwners = ['example', 'your-name', 'actions', 'cloudflare', 'hashicorp', 'biomejs'];
 
+/** Atoll's own website and demo. Only the README links to them, so that no deployment inherits them. */
+const projectSites = ['atoll.aymanizz.com', 'demo.atoll.aymanizz.com'];
+const namesProjectSites = ['README.md', 'test/template.test.ts'];
+
 /** Written by tools, with addresses of the packages they lock. */
 const lockFiles = /(^|\/)(pnpm-lock\.yaml|\.terraform\.lock\.hcl)$/;
 const binaryFiles = /\.(png|jpe?g|webp|avif|gif|ico|woff2?)$/;
@@ -47,7 +51,8 @@ const anywhere = new RegExp(`(?<![\\w.-])${name}`, 'gi');
 /** In code, a property such as month.net is not a hostname, so only addresses and strings count. */
 const inStrings = new RegExp(`(?<=[/@'"\`])${name}`, 'gi');
 
-const isAllowed = (host: string) =>
+const isAllowed = (file: string, host: string) =>
+  (namesProjectSites.includes(file) && projectSites.includes(host)) ||
   exactNames.includes(host) ||
   exampleTeams.includes(host) ||
   publicSites.some(site => host === site || host.endsWith(`.${site}`));
@@ -56,7 +61,7 @@ function personalReferences(file: string, text: string) {
   const hosts = text.matchAll(/\.[cm]?[jt]sx?$/.test(file) ? inStrings : anywhere);
   const owners = text.matchAll(/(?:git(?:hub|lab)|ko-fi)\.com[/:]([\w-]+)/gi);
   return [
-    ...[...hosts].map(([, host]) => host.toLowerCase()).filter(host => !isAllowed(host)),
+    ...[...hosts].map(([, host]) => host.toLowerCase()).filter(host => !isAllowed(file, host)),
     ...[...owners].map(([, owner]) => owner.toLowerCase()).filter(owner => !repositoryOwners.includes(owner)),
   ];
 }
@@ -102,6 +107,11 @@ test('notices personal hostnames, addresses, teams and repositories', () => {
     ['a.md', `https://github.com${'/'}somebody/atoll`],
   ]) {
     assert.equal(personalReferences(file, text).length, 1, `${file}: ${text}`);
+  }
+  for (const site of projectSites) {
+    assert.deepEqual(personalReferences('README.md', `https://${site}`), []);
+    assert.equal(personalReferences('a.ts', `https://${site}`).length, 1);
+    assert.equal(personalReferences('README.md', `https://other.${site}`).length, 1);
   }
   assert.deepEqual(personalReferences('a.ts', 'total + month.net + pattern.test(url)'), []);
 });

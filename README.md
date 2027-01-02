@@ -1,5 +1,9 @@
 # Atoll
 
+### [atoll.aymanizz.com](https://atoll.aymanizz.com)
+
+**[Try the demo](https://demo.atoll.aymanizz.com)** · **[Install Atoll](https://atoll.aymanizz.com/install)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
   <img src="docs/images/hero-light.webp" width="1280" alt="Atoll with made-up data: the Overview page on a computer, showing balances, savings goals and things worth a look, with the Month page on a phone in front of it, showing spending by category.">
@@ -15,7 +19,9 @@ This project was made with the help of AI tools and may contain mistakes.
 
 ## Try it
 
-The demo is the same dashboard with made-up transactions. To run it on your computer, install Node.js 24 and [pnpm](https://pnpm.io/installation), then:
+[The demo](https://demo.atoll.aymanizz.com) is the same dashboard with made-up transactions. It needs no account.
+
+To run it on your computer instead, install Node.js 24 and [pnpm](https://pnpm.io/installation), then:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -35,7 +41,7 @@ There are two ways to set it up. The **installer** suits most people, and needs 
 
 ## Use the installer
 
-Press **Install Atoll** on Atoll's website, or open `/install` there.
+Open [the installer](https://atoll.aymanizz.com/install).
 
 1. Press **Continue to Cloudflare**, sign in and approve access. You can make a free Cloudflare account there.
 2. Enter your email address and press **Install**. Use the address you sign in to Cloudflare with. The installer adds the dashboard, its storage and its private sign-in to your account. This takes a minute or two, or up to ten in a new account or on your own domain. **Name, address and sign-in options** has the [choices below](#installer-options).
@@ -77,12 +83,7 @@ Create a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/a
 | Account | Access: Apps and Policies Write, Access: Organizations, Identity Providers, and Groups Read, Workers Scripts Write |
 | Zone, for a custom domain | Zone Read, Workers Routes Write |
 
-Set it as `CLOUDFLARE_API_TOKEN`. On macOS, this saves a copied token to a file that Git ignores. Delete the file when you finish.
-
-```sh
-(umask 077; pbpaste > infra/.cloudflare-token)
-export CLOUDFLARE_API_TOKEN="$(cat infra/.cloudflare-token)"
-```
+Set the `CLOUDFLARE_API_TOKEN` environment variable to the token's value.
 
 Set up Zero Trust first if you have not used it, and check that it has a login method your email address can use.
 
